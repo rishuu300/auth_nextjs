@@ -7,6 +7,12 @@ const userSchema = new mongoose.Schema({
         unique: true,
     },
 
+    email: {
+        type: String,
+        required: [true, "Please provide a email"],
+        unique: true,
+    },
+
     password: {
         type: String,
         required: [true, "Please provide a password"]
