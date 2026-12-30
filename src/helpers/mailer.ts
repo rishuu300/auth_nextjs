@@ -23,8 +23,8 @@ export const sendEmial = async({email, emailType, userId}: any) => {
         }
 
         var transport = nodemailer.createTransport({
-            host: process.env.HOST,
-            port: Number(process.env.PORT),
+            host: process.env.SMTP_HOST,
+            port: Number(process.env.SMTP_PORT),
             auth: {
                 user: process.env.EMAIL_USER,
                 pass: process.env.EMAIL_PASSWORD
@@ -42,6 +42,8 @@ export const sendEmial = async({email, emailType, userId}: any) => {
 
         return mailResponse;
     } catch (error:any) {
-        throw new Error(error.message);
+        console.error("Email sending error:", error);
+
+        throw new Error("Failed to send email");
     }
 }
