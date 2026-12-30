@@ -4,7 +4,7 @@ import bcryptjs from "bcryptjs";
 
 export const sendEmial = async({email, emailType, userId}: any) => {
     try {
-        const hashedToken = await bcryptjs.hash(userId.toSting(), 10)
+        const hashedToken = await bcryptjs.hash(userId.toString(), 10)
 
         if (emailType === "VERIFY"){
             await User.findByIdAndUpdate(userId, 
@@ -24,10 +24,10 @@ export const sendEmial = async({email, emailType, userId}: any) => {
 
         var transport = nodemailer.createTransport({
             host: process.env.HOST,
-            port: process.env.PORT,
+            port: Number(process.env.PORT),
             auth: {
-                user: process.env.USER,
-                pass: process.env.PASSWORD
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASSWORD
             }
         });
 
