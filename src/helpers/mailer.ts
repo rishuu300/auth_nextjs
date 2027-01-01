@@ -31,13 +31,32 @@ export const sendEmial = async({email, emailType, userId}: any) => {
             }
         });
 
+        const url =
+            emailType === "VERIFY"
+                ? `${process.env.DOMAIN}/verifyemail?token=${hashedToken}`
+                : `${process.env.DOMAIN}/resetpassword?token=${hashedToken}`;
+        
         const mailOptions = {
             from: "rishuu300@gmail.com",
             to: email,
-            subject: emailType === "VERIFY" ? "Verify your email" : "Reset your password",
-            html: `<p>Click <a href="${process.env.DOMAIN}/verifyemail?token=${hashedToken}">here</a> to ${emailType === "VERIFY" ? "Verify your email" : "Reset your password"}
-            or copy and paste the link below in your browser. <br> ${process.env.DOMAIN}/verifyemail?token=${hashedToken}
-            </p>`
+            subject:
+                emailType === "VERIFY"
+                    ? "Verify your email"
+                    : "Reset your password",
+            html: `
+                <h2>${emailType === "VERIFY"
+                    ? "Verify your email"
+                    : "Reset your password"}</h2>
+
+                <p>Click the link below:</p>
+
+                <a href="${url}">Click here</a>
+
+                <p>Or copy this link:</p>
+                <p>${url}</p>
+
+                <p>This link expires in 1 hour.</p>
+            `
         };
 
         const mailResponse = await transport.sendMail(mailOptions)
